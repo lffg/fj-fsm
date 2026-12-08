@@ -1,0 +1,42 @@
+digraph machine {
+    rankdir=TB;
+    node [shape=box];
+
+    // main line
+    s0  [label="0: print start"];
+    s1  [label="1: wait 1s"];
+    s2  [label="2: print will branch"];
+    s3  [label="3: fork", shape=diamond];
+
+    // branch b
+    s4  [label="4: print branch b start"];
+    s5  [label="5: wait 1s"];
+    s6  [label="6: print branch b mid"];
+    s7  [label="7: wait 1s"];
+    s8  [label="8: print branch b end"];
+    s9  [label="9: end fork", shape=diamond];
+
+    // branch c
+    s10 [label="10: print branch c start"];
+    s11 [label="11: wait 1.5s"];
+    s12 [label="12: print branch c end"];
+    s13 [label="13: end fork", shape=diamond];
+
+    // after join
+    s14 [label="14: print branches joined"];
+    s15 [label="15: end", shape=doublecircle];
+
+    s0 -> s1 -> s2 -> s3;
+
+    s3 -> s4  [label="b"];
+    s3 -> s10 [label="c"];
+
+    s4 -> s5 -> s6 -> s7 -> s8 -> s9;
+    s10 -> s11 -> s12 -> s13;
+
+    // join: main line resumes at 14 once all branches finish
+    s9  -> s14 [style=dashed, label="join"];
+    s13 -> s14 [style=dashed, label="join"];
+
+    s14 -> s15;
+}
